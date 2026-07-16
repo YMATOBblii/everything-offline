@@ -2,7 +2,8 @@ import '../../App.css'
 import { CategoryCard } from '../../components/CategoryCard'
 import { SearchBar } from '../../components/SearchBar'
 import { Section } from '../../components/Section'
-import { ToolCard } from '../../components/ToolCard'
+import { CompactToolCard } from '../../components/CompactToolCard/CompactToolCard'
+import { QuickActionCard } from '../../components/QuickActionCard/QuickActionCard'
 
 const categories = [
   { icon: '🖼️', name: 'Images', count: '12 tools', to: '/images' },
@@ -25,10 +26,6 @@ const favorites = [
 
 const pinnedTools = [
   { title: 'Archive Builder', description: 'Create offline bundles quickly.' },
-]
-
-const quickActions = [
-  { title: 'New Workspace', description: 'Start from a fresh local project.' },
 ]
 
 export function HomePage() {
@@ -64,34 +61,35 @@ export function HomePage() {
       </section>
 
       <Section title="Recent Tools">
-        <div className="tool-grid">
+        <div className="compact-row">
           {recentTools.map((tool) => (
-            <ToolCard key={tool.title} title={tool.title} description={tool.description} />
+            <CompactToolCard key={tool.title} icon={'🕒'} title={tool.title} description={tool.description} />
           ))}
         </div>
       </Section>
 
       <Section title="Favorites">
-        <div className="tool-grid">
+        <div className="compact-row">
           {favorites.map((tool) => (
-            <ToolCard key={tool.title} title={tool.title} description={tool.description} />
+            <CompactToolCard key={tool.title} icon={'⭐'} title={tool.title} description={tool.description} starred />
           ))}
         </div>
       </Section>
 
       <Section title="Pinned Tools">
-        <div className="tool-grid">
+        <div className="compact-row">
           {pinnedTools.map((tool) => (
-            <ToolCard key={tool.title} title={tool.title} description={tool.description} />
+            <CompactToolCard key={tool.title} icon={'📌'} title={tool.title} description={tool.description} />
           ))}
         </div>
       </Section>
 
       <Section title="Quick Actions">
-        <div className="tool-grid">
-          {quickActions.map((tool) => (
-            <ToolCard key={tool.title} title={tool.title} description={tool.description} />
-          ))}
+        <div className="quick-grid">
+          <QuickActionCard title="Scan QR Code" subtitle="From your camera" variant="purple" />
+          <QuickActionCard title="Convert File" subtitle="Quick convert" variant="red" />
+          <QuickActionCard title="Calculate" subtitle="Quick calculator" variant="yellow" />
+          <QuickActionCard title="Notes" subtitle="Quick notes" variant="blue" />
         </div>
       </Section>
     </div>
