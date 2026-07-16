@@ -1,12 +1,8 @@
 import './App.css'
+import { Outlet } from 'react-router-dom'
 
 function App() {
-  return (
-    <section className="hero-panel">
-      <p className="eyebrow">Everything Offline</p>
-      <h1>Offline-first tools. Private by default.</h1>
-    </section>
-  )
+  return <Outlet />
 }
 
 export default App
