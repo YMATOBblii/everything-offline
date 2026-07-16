@@ -5,13 +5,13 @@ import { Section } from '../../components/Section'
 import { ToolCard } from '../../components/ToolCard'
 
 const categories = [
-  { icon: '🖼️', name: 'Images', count: '12 tools' },
-  { icon: '📄', name: 'PDF', count: '8 tools' },
-  { icon: '📝', name: 'Text', count: '10 tools' },
-  { icon: '💻', name: 'Developer', count: '15 tools' },
-  { icon: '🗜️', name: 'Archive', count: '6 tools' },
-  { icon: '🎧', name: 'Audio', count: '7 tools' },
-  { icon: '🎬', name: 'Video', count: '5 tools' },
+  { icon: '🖼️', name: 'Images', count: '12 tools', to: '/images' },
+  { icon: '📄', name: 'PDF', count: '8 tools', to: '/pdf' },
+  { icon: '📝', name: 'Text', count: '10 tools', to: '/text' },
+  { icon: '💻', name: 'Developer', count: '15 tools', to: '/developer' },
+  { icon: '🗜️', name: 'Archive', count: '6 tools', to: '/archive' },
+  { icon: '🎧', name: 'Audio', count: '7 tools', to: '/audio' },
+  { icon: '🎬', name: 'Video', count: '5 tools', to: '/video' },
 ]
 
 const recentTools = [
@@ -57,6 +57,7 @@ export function HomePage() {
               icon={category.icon}
               name={category.name}
               count={category.count}
+              to={category.to}
             />
           ))}
         </div>
